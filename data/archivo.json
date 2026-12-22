@@ -1,5 +1,89 @@
 [
   {
+    "date": "2026-12-19",
+    "month": "2026-12",
+    "file": "textos/2026-12-19.txt",
+    "my_poem_title": "",
+    "my_poem_snippet": "tres minutos",
+    "analysis": {
+      "poet": "Borys Humenyuk",
+      "poem_title": "",
+      "poem_snippet": "Cuando limpias tu fusil,",
+      "book_title": "",
+      "gusto": 3
+    },
+    "keywords": [
+      {
+        "word": "clausura del goce",
+        "weight": 3
+      },
+      {
+        "word": "desajuste vincular",
+        "weight": 3
+      },
+      {
+        "word": "escasez subjetiva",
+        "weight": 3
+      },
+      {
+        "word": "exigencia del otro",
+        "weight": 3
+      },
+      {
+        "word": "insuficiencia",
+        "weight": 3
+      },
+      {
+        "word": "brevedad",
+        "weight": 2
+      },
+      {
+        "word": "cuantificacion afectiva",
+        "weight": 2
+      },
+      {
+        "word": "desproporcion",
+        "weight": 2
+      },
+      {
+        "word": "inhibicion corporal",
+        "weight": 2
+      },
+      {
+        "word": "interpelacion",
+        "weight": 2
+      },
+      {
+        "word": "bastar",
+        "weight": 1
+      },
+      {
+        "word": "minutos",
+        "weight": 1
+      },
+      {
+        "word": "pensamientos",
+        "weight": 1
+      },
+      {
+        "word": "reir",
+        "weight": 1
+      },
+      {
+        "word": "risa",
+        "weight": 1
+      },
+      {
+        "word": "tiempo",
+        "weight": 1
+      },
+      {
+        "word": "tres",
+        "weight": 1
+      }
+    ]
+  },
+  {
     "date": "2026-10-24",
     "month": "2026-10",
     "file": "textos/2026-10-24.txt",

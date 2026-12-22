@@ -1,103 +1,83 @@
 {
-  "date": "2026-10-24",
-  "month": "2026-10",
-  "file": "textos/2026-10-24.txt",
+  "date": "2026-12-19",
+  "month": "2026-12",
+  "file": "textos/2026-12-19.txt",
   "my_poem_title": "",
-  "my_poem_snippet": "estos pantalones que mi madre me pidió que limpiara",
+  "my_poem_snippet": "tres minutos",
   "analysis": {
     "poet": "Borys Humenyuk",
     "poem_title": "",
-    "poem_snippet": "Estas gaviotas que sobrevuelan el campo de batalla–",
+    "poem_snippet": "Cuando limpias tu fusil,",
     "book_title": "",
-    "gusto": 2
+    "gusto": 3
   },
   "keywords": [
     {
-      "word": "descomposicion como compania",
+      "word": "clausura del goce",
       "weight": 3
     },
     {
-      "word": "domesticidad contaminada",
+      "word": "desajuste vincular",
       "weight": 3
     },
     {
-      "word": "fertilidad invertida",
+      "word": "escasez subjetiva",
       "weight": 3
     },
     {
-      "word": "mandato filial mortifero",
+      "word": "exigencia del otro",
       "weight": 3
     },
     {
-      "word": "memoria erosionada",
+      "word": "insuficiencia",
       "weight": 3
     },
     {
-      "word": "arraigo forzado",
+      "word": "brevedad",
       "weight": 2
     },
     {
-      "word": "cuidado invertido",
+      "word": "cuantificacion afectiva",
       "weight": 2
     },
     {
-      "word": "erosion del hogar",
+      "word": "desproporcion",
       "weight": 2
     },
     {
-      "word": "intimidad con lo residual",
+      "word": "inhibicion corporal",
       "weight": 2
     },
     {
-      "word": "normalizacion de la violencia",
+      "word": "interpelacion",
       "weight": 2
     },
     {
-      "word": "reintegracion terrenal",
-      "weight": 2
-    },
-    {
-      "word": "color",
+      "word": "bastar",
       "weight": 1
     },
     {
-      "word": "cosquillas",
+      "word": "minutos",
       "weight": 1
     },
     {
-      "word": "familia",
+      "word": "pensamientos",
       "weight": 1
     },
     {
-      "word": "guerra",
+      "word": "reir",
       "weight": 1
     },
     {
-      "word": "gusanos",
+      "word": "risa",
       "weight": 1
     },
     {
-      "word": "limpiar",
+      "word": "tiempo",
       "weight": 1
     },
     {
-      "word": "madre",
-      "weight": 1
-    },
-    {
-      "word": "olor",
-      "weight": 1
-    },
-    {
-      "word": "pantalones",
-      "weight": 1
-    },
-    {
-      "word": "terra",
-      "weight": 1
-    },
-    {
-      "word": "vida",
+      "word": "tres",
       "weight": 1
     }
   ]
