@@ -77,6 +77,10 @@ function qmpPublishPending() {
 
   confirmOrThrow_("Detecté esto en 'Entrada Pendiente':\n\n" + previewLines.join("\n") + "\n\n¿Quieres PUBLICAR ahora?");
 
+  // Igual que en el Atajo: si llega uno solo, se empareja con el último que espera.
+  const soloPoemas   = parsed.analisis.length === 0;
+  const soloAnalisis = parsed.poemas.length === 0;
+
   for (const poema of parsed.poemas) {
     const nextDate = computeNextDateFromBodyFast_(bodyPoemas);
     assertNotDuplicateFast_(bodyPoemas, nextDate, poema.descriptor);
@@ -85,6 +89,7 @@ function qmpPublishPending() {
     appendPoemaFinal_(bodyPoemas, nextDate, poema.descriptor, poema.final);
     if (hasContent_(poema.notes))
       appendNotes_(bodyNotasPoemas, nextDate, poema.descriptor, poema.notes);
+    if (soloPoemas) emparejarConUltimoQueEspera_(bodyAnalisis, bodyPoemas, nextDate);
   }
 
   for (const anal of parsed.analisis) {
@@ -95,6 +100,7 @@ function qmpPublishPending() {
     appendAnalisisFinal_(bodyAnalisis, nextDate, anal.descriptor, anal.pre, anal.final);
     if (hasContent_(anal.notes))
       appendNotes_(bodyNotasAnal, nextDate, anal.descriptor, anal.notes);
+    if (soloAnalisis) emparejarConUltimoQueEspera_(bodyPoemas, bodyAnalisis, nextDate);
   }
 
   clearBodySafely_(bodyPend);
@@ -350,6 +356,56 @@ function assertNotDuplicateFast_(destBody, yyMmDd, descriptor) {
     if ((el.asParagraph().getText() || "").trim() === header)
       throw new Error(`QMP: Duplicado detectado: "${header}".`);
   }
+}
+
+/* -----------------------------
+ * EMPAREJAR CON LO QUE ESPERA
+ * -----------------------------
+ * Poema y análisis viven en pestañas distintas y sólo los une la fecha.
+ * Si llega un poema solo y el último análisis todavía no tiene poema (o al
+ * revés), ese texto que espera toma la fecha del recién llegado: así se
+ * publican juntos aunque las dos pestañas se hayan desfasado (p. ej. un
+ * análisis escrito antes de una pausa larga).
+ *
+ * Sólo se mira la ÚLTIMA entrada de la otra pestaña, y sólo se le cambia la
+ * fecha si:
+ *   - es anterior a la nueva (lo escrito por adelantado no se toca), y
+ *   - su fecha no aparece en ninguna parte de esta pestaña (si ya tiene
+ *     pareja, está publicada o lo estará: no se toca).
+ * Devuelve "viejaYYMMDD → nuevaYYMMDD" si cambió algo, o "" si no.
+ */
+function emparejarConUltimoQueEspera_(otherBody, ownBody, newDate) {
+  const last = findLastDateHeading_(otherBody);
+  if (!last) return "";
+  if (last.yymmdd >= newDate) return "";
+  if (bodyHasDateHeading_(ownBody, last.yymmdd)) return "";
+
+  const text = last.para.editAsText();
+  text.deleteText(last.index, last.index + 5);
+  text.insertText(last.index, newDate);
+  return `${last.yymmdd} → ${newDate}`;
+}
+
+// Último HEADING_1 que empieza con una fecha YYMMDD (mirando sólo el final).
+function findLastDateHeading_(body) {
+  const n     = body.getNumChildren();
+  const start = Math.max(0, n - CONFIG.SCAN_LAST_PARAS);
+  for (let i = n - 1; i >= start; i--) {
+    const el = body.getChild(i);
+    if (el.getType() !== DocumentApp.ElementType.PARAGRAPH) continue;
+    const p = el.asParagraph();
+    if (p.getHeading() !== DocumentApp.ParagraphHeading.HEADING1) continue;
+    const raw = p.getText() || "";
+    const m   = raw.match(/^[\s\u200B\uFEFF\u2060\u00A0]*(\d{6})(?!\d)/);
+    if (m) return { para: p, yymmdd: m[1], index: raw.indexOf(m[1]) };
+  }
+  return null;
+}
+
+// ¿Alguna línea de toda la pestaña empieza con esa fecha? (un solo getText)
+function bodyHasDateHeading_(body, yymmdd) {
+  const re = new RegExp("(^|[\\n\\r])[\\s\\u200B\\uFEFF\\u2060\\u00A0]*" + yymmdd + "(?!\\d)");
+  return re.test(body.getText() || "");
 }
 
 /* -----------------------------

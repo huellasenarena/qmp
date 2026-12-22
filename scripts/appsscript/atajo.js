@@ -39,6 +39,12 @@ function doPost(e) {
     const parsed = parseTexto_(text);
     validateParsed_(parsed);
 
+    // Un envío con poema Y análisis ya es una pareja: no se toca nada más.
+    // Si llega uno solo, se empareja con el último que espera del otro lado.
+    const soloPoemas   = parsed.analisis.length === 0;
+    const soloAnalisis = parsed.poemas.length === 0;
+    const emparejados  = [];
+
     for (const poema of parsed.poemas) {
       const nextDate = computeNextDateFromBodyFast_(bodyPoemas);
       assertNotDuplicateFast_(bodyPoemas, nextDate, poema.descriptor);
@@ -47,6 +53,10 @@ function doPost(e) {
       atajoAppendPoema_(bodyPoemas, nextDate, poema.descriptor, poema.final);
       if (hasContent_(poema.notes))
         atajoAppendNotes_(bodyNotasPoemas, nextDate, poema.descriptor, poema.notes);
+      if (soloPoemas) {
+        const e = emparejarConUltimoQueEspera_(bodyAnalisis, bodyPoemas, nextDate);
+        if (e) emparejados.push("análisis " + e);
+      }
     }
 
     for (const anal of parsed.analisis) {
@@ -57,11 +67,15 @@ function doPost(e) {
       atajoAppendAnalisis_(bodyAnalisis, nextDate, anal.descriptor, anal.pre, anal.final);
       if (hasContent_(anal.notes))
         atajoAppendNotes_(bodyNotasAnal, nextDate, anal.descriptor, anal.notes);
+      if (soloAnalisis) {
+        const e = emparejarConUltimoQueEspera_(bodyPoemas, bodyAnalisis, nextDate);
+        if (e) emparejados.push("poema " + e);
+      }
     }
 
     const total = parsed.poemas.length + parsed.analisis.length;
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, publicados: total }))
+      .createTextOutput(JSON.stringify({ ok: true, publicados: total, emparejados }))
       .setMimeType(ContentService.MimeType.JSON);
 
   } catch (err) {
